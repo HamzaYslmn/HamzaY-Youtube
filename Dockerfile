@@ -14,12 +14,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # -------------------- Backend Setup --------------------
-# Install uv package manager
+# Install uv
 RUN pip install --no-cache-dir uv
 
-# Install Python dependencies
-COPY BackEnd/requirements.txt ./BackEnd/requirements.txt
-RUN uv pip install --system -r ./BackEnd/requirements.txt
+# Install dependencies
+COPY pyproject.toml .
+RUN uv sync
 
 # Copy backend code
 COPY ./BackEnd/ ./BackEnd/
